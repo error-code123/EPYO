@@ -1,0 +1,23 @@
+# Build e binários
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio e Rider
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+
+# Pacotes e IIS Express local
+packages/
+!packages/repositories.config
+.config/
+*.publishsettings
+
+# Arquivos sensíveis e locais
+*.env
+*.local
