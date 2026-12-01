@@ -2,7 +2,7 @@
 {
     public class Grupo
     {
-        public int IdGrupo { get; set; }
+        public int GrupoId { get; set; }
         public string TituloGrupo { get; set; }
         public string Descricao { get; set; }
         public string NivelAcesso { get; set; }

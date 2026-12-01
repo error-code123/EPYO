@@ -2,6 +2,7 @@
 {
     public class Tarefa
     {
+        public int TarefaId { get; set; }
         public string Titulo { get; set; }
         public string Descricao { get; set; }
         public DateTime DataAbertura { get; set; }

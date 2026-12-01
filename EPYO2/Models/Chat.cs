@@ -2,7 +2,7 @@
 {
     public class Chat
     {
-        //public int UsuarioId { get; set; }
+        public int ChatId { get; set; }
         public string Mensagen { get; set; }
         public bool Status { get; set; }
         public DateTime DataVisualizacao { get; set; }
