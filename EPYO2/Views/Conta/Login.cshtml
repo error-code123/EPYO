@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Entrar - EPYO";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-primary">EPYO</h2>
+                        <p class="text-muted mb-0">Acesse o gerenciador de tarefas da sua equipe</p>
+                    </div>
+
+                    @if (TempData["Sucesso"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            @TempData["Sucesso"]
+                        </div>
+                    }
+
+                    @if (ViewBag.Erro != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @ViewBag.Erro
+                        </div>
+                    }
+
+                    <form asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">E-mail</label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="seu@email.com" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senha" class="form-label fw-semibold">Senha</label>
+                            <input type="password" class="form-control form-control-lg" id="senha" name="senha" placeholder="Digite sua senha" required />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold">Entrar</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="text-center">
+                        <span class="text-muted">Ainda não tem conta?</span>
+                        <a asp-action="Cadastro" class="fw-semibold text-decoration-none">Criar conta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

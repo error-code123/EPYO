@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EPYO2.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261201181907_CriacaoInicial")]
-    partial class CriacaoInicial
+    [Migration("20261203231444_EstruturaCompleta")]
+    partial class EstruturaCompleta
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -28,6 +28,9 @@ namespace EPYO2.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("DataEnvio")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<DateTime>("DataVisualizacao")
                         .HasColumnType("datetime(6)");
 
@@ -35,27 +38,45 @@ namespace EPYO2.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<int?>("GrupoId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Mensagen")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int?>("RemetenteId")
+                        .HasColumnType("int");
 
                     b.Property<bool>("Status")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("ChatId");
 
+                    b.HasIndex("GrupoId");
+
+                    b.HasIndex("RemetenteId");
+
                     b.ToTable("Chats");
                 });
 
             modelBuilder.Entity("EPYO2.Models.Etiqueta", b =>
                 {
+                    b.Property<int>("EtiquetaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
                     b.Property<string>("Cor")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
 
                     b.Property<string>("Titulo")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("EtiquetaId");
 
                     b.ToTable("Etiquetas");
                 });
@@ -66,25 +87,33 @@ namespace EPYO2.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<int?>("CriadorId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DataCriacao")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
 
                     b.Property<string>("NivelAcesso")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.Property<bool>("Status")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("TituloGrupo")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.HasKey("GrupoId");
+
+                    b.HasIndex("CriadorId");
 
                     b.ToTable("Grupos");
                 });
@@ -136,23 +165,113 @@ namespace EPYO2.Migrations
                     b.Property<DateTime>("DataAbertura")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<DateTime>("DataFechamento")
+                    b.Property<DateTime?>("DataFechamento")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Descricao")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("Estagio")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<int?>("EtiquetaId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GrupoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Prioridade")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<int?>("ResponsavelId")
+                        .HasColumnType("int");
 
                     b.Property<bool>("Status")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Titulo")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
 
                     b.HasKey("TarefaId");
 
+                    b.HasIndex("EtiquetaId");
+
+                    b.HasIndex("GrupoId");
+
+                    b.HasIndex("ResponsavelId");
+
                     b.ToTable("Tarefas");
+                });
+
+            modelBuilder.Entity("EPYO2.Models.Chat", b =>
+                {
+                    b.HasOne("EPYO2.Models.Grupo", "Grupo")
+                        .WithMany("Mensagens")
+                        .HasForeignKey("GrupoId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("EPYO2.Models.Pessoa", "Remetente")
+                        .WithMany()
+                        .HasForeignKey("RemetenteId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Grupo");
+
+                    b.Navigation("Remetente");
+                });
+
+            modelBuilder.Entity("EPYO2.Models.Grupo", b =>
+                {
+                    b.HasOne("EPYO2.Models.Pessoa", "Criador")
+                        .WithMany()
+                        .HasForeignKey("CriadorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Criador");
+                });
+
+            modelBuilder.Entity("EPYO2.Models.Tarefa", b =>
+                {
+                    b.HasOne("EPYO2.Models.Etiqueta", "Etiqueta")
+                        .WithMany("Tarefas")
+                        .HasForeignKey("EtiquetaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EPYO2.Models.Grupo", "Grupo")
+                        .WithMany("Tarefas")
+                        .HasForeignKey("GrupoId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EPYO2.Models.Pessoa", "Responsavel")
+                        .WithMany()
+                        .HasForeignKey("ResponsavelId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Etiqueta");
+
+                    b.Navigation("Grupo");
+
+                    b.Navigation("Responsavel");
+                });
+
+            modelBuilder.Entity("EPYO2.Models.Etiqueta", b =>
+                {
+                    b.Navigation("Tarefas");
+                });
+
+            modelBuilder.Entity("EPYO2.Models.Grupo", b =>
+                {
+                    b.Navigation("Mensagens");
+
+                    b.Navigation("Tarefas");
                 });
 #pragma warning restore 612, 618
         }
