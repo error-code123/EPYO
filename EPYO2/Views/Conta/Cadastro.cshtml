@@ -1,0 +1,83 @@
+﻿@model EPYO2.Models.Pessoa
+@{
+    ViewData["Title"] = "Criar Conta - EPYO";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-primary">Criar Conta no EPYO</h2>
+                        <p class="text-muted mb-0">Preencha seus dados para começar a gerenciar sua equipe remota</p>
+                    </div>
+
+                    @if (ViewBag.Erro != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @ViewBag.Erro
+                        </div>
+                    }
+
+                    <form asp-action="Cadastro" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Nome" class="form-label fw-semibold">Nome</label>
+                                <input asp-for="Nome" class="form-control" placeholder="Ex: Vinícius" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Sobrenome" class="form-label fw-semibold">Sobrenome</label>
+                                <input asp-for="Sobrenome" class="form-control" placeholder="Ex: Rodrigues" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Apelido" class="form-label fw-semibold">Apelido (como aparece na equipe)</label>
+                                <input asp-for="Apelido" class="form-control" placeholder="Ex: Vini" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Cpf" class="form-label fw-semibold">CPF</label>
+                                <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="DataNascimento" class="form-label fw-semibold">Data de Nascimento</label>
+                                <input asp-for="DataNascimento" type="date" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold">E-mail</label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="seu@email.com" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Senha" class="form-label fw-semibold">Senha</label>
+                                <input asp-for="Senha" type="password" class="form-control" placeholder="Mínimo 6 caracteres" minlength="6" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="confirmarSenha" class="form-label fw-semibold">Confirmar Senha</label>
+                                <input id="confirmarSenha" name="confirmarSenha" type="password" class="form-control" placeholder="Repita a senha" minlength="6" required />
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold">Cadastrar</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <div class="text-center">
+                        <span class="text-muted">Já possui uma conta?</span>
+                        <a asp-action="Login" class="fw-semibold text-decoration-none">Fazer Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
